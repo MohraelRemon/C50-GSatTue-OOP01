@@ -4,7 +4,7 @@ using System.Text;
 
 namespace oop1
 {
-    internal struct DeliveryAddress
+    internal class DeliveryAddress
     {
         public string City;
         public string Street;

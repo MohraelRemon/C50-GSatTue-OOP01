@@ -4,7 +4,7 @@ using System.Text;
 
 namespace oop1
 {
-    internal struct Shipment
+    internal class Shipment
     {
         private string _trackingCode;
         private string _description;
@@ -74,7 +74,7 @@ namespace oop1
 
         public DeliveryAddress Destination { get; set; }
 
-        public decimal EstimatedCost => DeliveryFee + (Weight * 5m);
+        public  virtual decimal EstimatedCost => DeliveryFee + (Weight * 5m);
 
         public void UpdateDeliveryFee(decimal newFee)
         {
