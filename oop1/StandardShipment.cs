@@ -16,5 +16,7 @@ namespace oop1
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
+        public override decimal EstimatedCost => DeliveryFee + (Weight * 5m);
     }
+
 }

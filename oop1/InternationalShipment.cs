@@ -49,5 +49,17 @@ namespace oop1
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Country : {DestinationCountry}");
+            Console.WriteLine($"Customes fee :{CustomsFee}");
+
+        }
+        public  virtual void  GenerateCustomsReport()
+        {
+            Console.WriteLine($"Customs report for international shipment {TrackingCode}.");
+        }
+
     }
     }

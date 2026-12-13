@@ -61,7 +61,7 @@ namespace oop1
                     _weight = value;
             }
         }
-
+        
         public decimal DeliveryFee
         {
             get => _deliveryFee;
@@ -84,14 +84,30 @@ namespace oop1
             }
         }
 
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Description   : {Description}");
             Console.WriteLine($"Weight        : {Weight}");
             Console.WriteLine($"Delivery Fee  : {DeliveryFee}");
-            Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
+            Console.WriteLine($"Destination   : {Destination?.GetFullAddress() ?? "No Address"}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
+        public void UpdateWeight (decimal newWeight)
+        {
+            if (newWeight > 0)
+            {
+                Weight   = newWeight;
+            }
+        }
+        public void UpdateWeight( decimal newWeight , decimal packingWeight)
+        {
+            if (newWeight > 0m&& packingWeight >=0)
+            {
+                Weight =newWeight+ packingWeight;
+            }
+        }
+
+
     }
 }

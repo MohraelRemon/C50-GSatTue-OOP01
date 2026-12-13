@@ -31,5 +31,11 @@ namespace oop1
         {
             ExtraFee = extraFee;
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra fee :{ExtraFee}");
+        }
+
     }
 }

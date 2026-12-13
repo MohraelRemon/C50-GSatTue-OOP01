@@ -139,6 +139,85 @@ namespace oop1
 
             // 11. Print the remaining shipments
             center1.PrintAllShipments();
+
+            #region Assignment 03 - 10 Main() Checklist (a - l)
+            Console.WriteLine("\n================ Assignment 03 Checklist Demo ================");
+
+            // a. Create a Driver.
+            Driver driver = new Driver(101, "Karim Hassan", "01098765432");
+
+            // b. Create a DeliveryCenter.
+            DeliveryCenter oop3Center = new DeliveryCenter("Mansoura Hub");
+
+            // c. Assign the Driver to the DeliveryCenter.
+            oop3Center.Driver = driver;
+            Console.WriteLine($"Assigned {oop3Center.Driver} to {oop3Center.CenterName}");
+
+            DeliveryAddress addrStandard = new DeliveryAddress("Mansoura", "Mashaya", 12);
+            DeliveryAddress addrExpress = new DeliveryAddress("Cairo", "Tahrir", 8);
+            DeliveryAddress addrInternational = new DeliveryAddress("Riyadh", "King Fahd Rd", 24);
+
+            // d. Create one StandardShipment.
+            StandardShipment stdDemo = new StandardShipment("STD-201", "Books Box", 2m, 50m, addrStandard);
+
+            // e. Create one ExpressShipment.
+            ExpressShipment expDemo = new ExpressShipment("EXP-202", "Smartwatch", 1m, 70m, addrExpress, 35m);
+
+            // f. Create one InternationalShipment.
+            InternationalShipment intlDemo = new InternationalShipment("INT-203", "Camera Lens", 1.5m, 100m, addrInternational, "Saudi Arabia", 140m);
+
+            // g. Add all shipments to the DeliveryCenter.
+            oop3Center.AddShipment(stdDemo);
+            oop3Center.AddShipment(expDemo);
+            oop3Center.AddShipment(intlDemo);
+
+            // h. Print all shipments using PrintAllShipments().
+            Console.WriteLine("\n--- h. PrintAllShipments() ---");
+            oop3Center.PrintAllShipments();
+
+            // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment.
+            Console.WriteLine("--- i. Delivery_Helper.PrintShipmentDetails() ---");
+            DeliveryHelper.PrintShipmentDetails(stdDemo);
+            Console.WriteLine("------------------------------");
+            DeliveryHelper.PrintShipmentDetails(expDemo);
+            Console.WriteLine("------------------------------");
+            DeliveryHelper.PrintShipmentDetails(intlDemo);
+            Console.WriteLine("------------------------------");
+
+            // j. Demonstrate both versions of UpdateWeight().
+            Console.WriteLine("--- j. UpdateWeight() Overloads ---");
+            stdDemo.UpdateWeight(4m);
+            Console.WriteLine($"Standard updated weight (single arg): {stdDemo.Weight}");
+
+            expDemo.UpdateWeight(3m, 0.75m);
+            Console.WriteLine($"Express updated weight (with packingWeight): {expDemo.Weight}");
+
+            // k. Build a Shipment[] holding mixed types and print all of them in a loop.
+            Console.WriteLine("\n--- k. Mixed Shipment[] Loop ---");
+            PriorityInternationalShipment priorityIntlDemo = new PriorityInternationalShipment(
+                "PRI-204", "Medical Sensor", 2m, 120m, addrInternational, "UAE", 180m);
+
+            Shipment[] mixedShipments = { stdDemo, expDemo, intlDemo, priorityIntlDemo };
+            foreach (Shipment item in mixedShipments)
+            {
+                item.PrintShipment();
+                Console.WriteLine("------------------------------");
+            }
+
+            // l. Demonstrate the sealed class and sealed method (comments or code).
+            Console.WriteLine("--- l. Sealed Class & Sealed Method ---");
+            CompletedShipment completedDemo = new CompletedShipment(
+                "CMP-205", "Signed Contract", 0.5m, 40m, addrStandard);
+            completedDemo.PrintShipment();
+
+            // Calling sealed override method in PriorityInternationalShipment:
+            priorityIntlDemo.GenerateCustomsReport();
+
+            // Notes:
+            // - CompletedShipment is marked 'sealed', so no class can inherit from it.
+            // - PriorityInternationalShipment.GenerateCustomsReport() is marked 'sealed override',
+            //   so no subclass inheriting from PriorityInternationalShipment can override GenerateCustomsReport() again.
+            #endregion
         }
 
         private static (string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress address) ReadCommonShipmentData()
@@ -214,6 +293,7 @@ namespace oop1
                 country,
                 customsFee);
         }
+        //
         #region Theoritical oop2
         // ==================== Question 1 ====================
         // a) What is the difference between a class and a struct?
@@ -246,6 +326,45 @@ namespace oop1
         // d) Why is inheritance better than duplicating the same code in multiple classes?
         // - It promotes code reusability, avoids duplicate logic, centralizes maintenance/bug fixes
         //   in one place, and enables polymorphism so derived types can be used through a base type.
+        #endregion
+        #region oop3 
+        // ============================================================================
+        // Part 01 — Theoretical Questions
+        // ============================================================================
+
+        // Q1 Overloading, Overriding, and Binding
+        //
+        // a) Difference between Method Overloading and Method Overriding:
+        // - Method Overloading happens within the same class (or across inherited members with different signatures).
+        //   Methods share the same name but have different parameter lists (different number, types, or order of parameters).
+        //   It is resolved at compile time (static binding).
+        // - Method Overriding happens between a base class and a derived class.
+        //   A derived class provides a new implementation for a virtual or abstract method from the base class with the
+        //   same name, same parameters, and a compatible return type, using the 'override' keyword.
+        //   It is resolved at runtime (dynamic binding) when called through a base-class reference.
+        //
+        // b) Difference between Static Binding and Dynamic Binding:
+        // - Static Binding (Early Binding): The compiler determines which method or member is invoked at compile time
+        //   based on the declared type of the reference/variable and the argument types (e.g., overloaded methods,
+        //   non-virtual methods, and static methods).
+        // - Dynamic Binding (Late Binding): The CLR determines which overridden method implementation runs at runtime
+        //   based on the actual runtime type of the object, even when referenced via a base class type (requires
+        //   virtual/abstract + override in C#).
+
+        // Q2 Sealed Classes and Methods
+        //
+        // a) Purpose of the 'sealed' keyword when applied to a class:
+        // - It prevents any other class from inheriting from that class. It is used when a class's behavior is complete
+        //   and should not be extended via inheritance.
+        //
+        // b) Difference between a sealed class and a sealed method:
+        // - A sealed class blocks all inheritance from that class entirely.
+        // - A sealed method ('sealed override') is applied to an overridden method inside a derived class to stop
+        //   further overriding of that specific method in any future subclasses, while still allowing inheritance of the class.
+        //
+        // c) Can a sealed method be overridden? Why?
+        // - No. Marking an override method as 'sealed' closes the override chain for that member, so any further
+        //   derived class attempting to override it causes a compile-time error.
         #endregion
     }
 }

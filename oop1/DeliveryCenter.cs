@@ -99,18 +99,29 @@ namespace oop1
 
         public void PrintAllShipments()
         {
-            Console.WriteLine($"\n=== Shipments in {CenterName} ({_count}) ===");
-            if (_count == 0)
-            {
-                Console.WriteLine("No shipments available.");
-                return;
-            }
+            //Console.WriteLine($"\n=== Shipments in {CenterName} ({_count}) ===");
+            //if (_count == 0)
+            //{
+            //    Console.WriteLine("No shipments available.");
+            //    return;
+            //}
 
-            for (int i = 0; i < _count; i++)
+            //for (int i = 0; i < _count; i++)
+            //{
+            //    Console.WriteLine($"--- Shipment #{i + 1} ---");
+            //    _shipments[i].PrintShipment();
+            //}
+            for (int i = 0; i < _shipments.Length; i++)
             {
-                Console.WriteLine($"--- Shipment #{i + 1} ---");
-                _shipments[i].PrintShipment();
+                if (_shipments[i] != null)
+                {
+                    _shipments[i].PrintShipment();
+                    Console.WriteLine("------------------------------");
+                }
             }
         }
+        
+        public Driver Driver { get; set; }
+
     }
 }
